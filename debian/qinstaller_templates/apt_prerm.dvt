@@ -3,8 +3,11 @@
 case "$1" in
     remove|purge)
     set +e
-    cp /opt/program_files/q4os-chrome/bin/post_gchr_remove.sh /tmp/
-    ( ( dash /tmp/post_gchr_remove.sh 2>&1 ) > /tmp/post_gchr_remove.log ) &
+    #a new directory of root alone: the copy is run as root, never from a fixed name in /tmp
+    if PGRDIR1="$( mktemp -d )" ; then
+      cp /opt/program_files/q4os-chrome/bin/post_gchr_remove.sh "$PGRDIR1/"
+      ( ( dash "$PGRDIR1/post_gchr_remove.sh" 2>&1 ) > "$PGRDIR1/post_gchr_remove.log" ) &
+    fi
     set -e
     ;;
 esac
