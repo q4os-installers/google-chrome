@@ -1,5 +1,5 @@
 Unattended-Upgrade::Origins-Pattern {
- "o=q4os.org,n=${distro_codename}-chrome-cn";
+ "o=chrome.qexarepo.q4os.org,n=${distro_codename}-chrome-cn";
  "l=Google,a=stable";
 };
 
