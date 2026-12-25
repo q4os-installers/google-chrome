@@ -11,3 +11,8 @@
 
 - Corrected unattended-upgrades origin of the Q4OS Chrome repository: tested on trixie only, with unattended-upgrades'
   own matcher. Not tested on the other editions.
+
+- 2026-12-25 (a229, a225 F110, F111; 4.12-a2): the automatic-update rule keeps both origins ("o=chrome.qexarepo.q4os.org" and
+  "o=q4os.org"); the low-memory warning comes below 1800 MB with a plain text. Checked on Q4OS 6: unattended-upgrades reads the
+  rule file and lists both origins; the warning window was shown by hand (the kdialog line); a 2 GB VM reports 1973 MB. The deb
+  builds. Not tested: Q4OS 5 (the edition the second origin is for), an installer run.
