@@ -11,6 +11,9 @@ q4os-chrome (4.12-a2) UNRELEASED; urgency=medium
   * Automatic updates on Q4OS 5: the q4os-chrome package itself is covered
     again (its repository carries the origin "q4os.org" there); the rule keeps
     both origins.
+  * Installer: the low-memory warning comes below 1800 MB, not on every PC
+    with 2 GB (they report about 1960 MB); it is titled "Low memory" and says
+    how much memory the computer has.
 
  -- Q4OS Team <devteam@q4os.org>  Tue, 06 Oct 2026 23:30:00 +0200
 
