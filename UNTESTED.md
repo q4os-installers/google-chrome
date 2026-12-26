@@ -16,3 +16,13 @@
   "o=q4os.org"); the low-memory warning comes below 1800 MB with a plain text. Checked on Q4OS 6: unattended-upgrades reads the
   rule file and lists both origins; the warning window was shown by hand (the kdialog line); a 2 GB VM reports 1973 MB. The deb
   builds. Not tested: Q4OS 5 (the edition the second origin is for), an installer run.
+
+## 4.12-a2 published 2026-12-26 (a232)
+
+- Tested before publishing (report: a_my_files/task_records/a232_extras_publish): upgrade from 4.12-a1 on Q4OS 6 and Quark 26.04, from 4.10-a1 on Q4OS 5 and
+  Quark 24.04 (clean; Chrome starts; the repository's origin is allowed for unattended-upgrades on all four); removal through the Software Centre on Q4OS 6
+  Plasma; the installer file 4.12-a2 on Q4OS 6 (low-memory window at 1469 MB) and on Quark 26.04; the version check through kreadcfgpm/kwrtcfgpm in a Q4OS 6
+  Trinity session. This closes the open points above.
+- OPEN, TODO [285] (old, also in 4.12-a1 and 4.10-a1): postrm deletes the conffile `/etc/apt/apt.conf.d/52unattended-upgrades-chrome` on removal; dpkg does not put it
+  back at a reinstall, so after "remove, install again" Chrome has no automatic-update rule. Fix: drop that `rm` from postrm.
+- Not tested: Q4OS 7 beyond a clean upgrade (testing tier).
