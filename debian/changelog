@@ -1,3 +1,12 @@
+q4os-chrome (4.12-a3) UNRELEASED; urgency=medium
+
+  * Removing the package no longer deletes its rule for automatic updates
+    (/etc/apt/apt.conf.d/52unattended-upgrades-chrome, a conffile): after
+    "remove, then install again" the file was missing and unattended-upgrades
+    left Chrome out (TODO 285)
+
+ -- Q4OS Team <q4os@q4os.org>  Sat, 26 Dec 2026 21:01:30 +0100
+
 q4os-chrome (4.12-a2) UNRELEASED; urgency=medium
 
   * Chrome version check: read and write its stamp through q4os-base's

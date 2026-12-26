@@ -26,3 +26,11 @@
 - OPEN, TODO [285] (old, also in 4.12-a1 and 4.10-a1): postrm deletes the conffile `/etc/apt/apt.conf.d/52unattended-upgrades-chrome` on removal; dpkg does not put it
   back at a reinstall, so after "remove, install again" Chrome has no automatic-update rule. Fix: drop that `rm` from postrm.
 - Not tested: Q4OS 7 beyond a clean upgrade (testing tier).
+
+## 4.12-a3: removing the package keeps its automatic-update rule (TODO 285)
+Tested 2026-12-26 on Q4OS 6 (VM, upgrade from the published 4.12-a2, built deb): after "apt remove" the file
+/etc/apt/apt.conf.d/52unattended-upgrades-chrome stays (package state rc), after the next install it is there and
+apt-config shows the Google rule; a purge removes it and a new install brings it back. Not tested: Q4OS 5, Q4OS 7,
+a run of unattended-upgrades itself. Not healed: a PC where an older version already deleted the file (removed and
+installed again before 4.12-a3) - dpkg keeps it deleted; "apt purge q4os-chrome" and a new install bring it back.
+The installer file (.qsi) is not rebuilt.
